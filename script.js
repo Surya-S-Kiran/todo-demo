@@ -15,3 +15,11 @@ function addTask() {
 
     input.value = "";
 }
+
+function removeTask() {
+    let taskList = document.getElementById("taskList");
+    let tasks = taskList.getElementsByTagName("li");
+    if (tasks.length > 0) {
+        taskList.removeChild(tasks[tasks.length - 1]);
+    }
+}   
