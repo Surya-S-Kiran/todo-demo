@@ -11,6 +11,15 @@ function addTask() {
     let li = document.createElement("li");
     li.textContent = task;
 
+    let completeBtn = document.createElement("button");
+    completeBtn.textContent = "Complete";
+
+    completeBtn.onclick = function () {
+        completeTask(li);
+    };
+
+    li.appendChild(completeBtn);
+
     document.getElementById("taskList").appendChild(li);
 
     input.value = "";
@@ -22,4 +31,8 @@ function removeTask() {
     if (tasks.length > 0) {
         taskList.removeChild(tasks[tasks.length - 1]);
     }
-}   
+}
+
+function completeTask(li) {
+    li.style.textDecoration = "line-through";
+}
